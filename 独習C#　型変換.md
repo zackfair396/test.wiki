@@ -80,53 +80,104 @@ C#は型を厳密に区別するので原則的に変換はできない。　　
 　　　　　byte b = (byte)i;
 
 　　　　　//結果：13となりエラーは解消される。
+　　
+　　
+　　
 
+　　キャストを使う場合は情報落ちに気を付ける
 
-キャストを使う場合は情報落ちに気を付ける
-　　　●2の補数
-　　　　・すべてのビットがゼロで0を表す
-　　　　・最上位のビットが0のときに正数を表す
-　　　　・最上位のビットが1のときに負数を表す
-　　　　　(残りのビットを反転させて1を加えたものが絶対値)
+　　　　●2の補数
+
+　　　　　・すべてのビットがゼロで0を表す
+
+　　　　　・最上位のビットが0のときに正数を表す
+
+　　　　　・最上位のビットが1のときに負数を表す
+
+　　　　　　(残りのビットを反転させて1を加えたものが絶対値)
+　　
+　　　　　　　　　　　　　　　　
+
+　　　　　　　　　　　　　　　　　　　　　　　　
+　　
 
 　〇文字列⇔数値の変換
+
 　　●文字列→数値の変換
-型キャストでは文字列(string)から数値に変換できないのでParseメソッドを呼び出す。
 
-Console.WriteLine(Int32.Parse("108"));
-→string型からint型へ変換
-結果:108(int型)
+　　　型キャストでは文字列(string)から数値に変換できないので**Parseメソッド**を呼び出す。
 
-Console.WriteLine(Single.Parse("0.1413"));
-→string型からfloat型へ変換
-結果:0.1413(float型)
+　
 
-Console.WriteLine(Int3.Parse("FF",System.Globalization.NumberStyles.HexNumber));
-→string型から16進数ｄのint型へ変換
-結果:255(int型)
-16進数の変換では第2引数にSystem.Globalization.NumberStyles.HexNumberを明示的に指定しなければならない。
-数字文字列は「0xFF」ではなく、単に「FF」としなければならない。
+　　　Console.WriteLine(Int32.Parse("108"));
 
-Console.WriteLine(Double.Parse("0.653e2"));
-→string型から指数表現のdouble型へ変換
-結果:65.3(int型)
+　　　→string型からint型へ変換
 
-Console.WriteLine(Convert.ToInt32("1010",2));
-→string型から2進数int型へ変換
-結果:10(int型)
-2進数の変換にはParseメソッドは使えないので、Convert.ToInt32メソッドを利用する。
-ToInt32メソッドには「数値」「進数」を渡す。
-変換先の型に応じてToInt32メソッドはToInt16(short型)、ToInt64(long型)などに置き換える。
+　　　結果:108(int型)
 
-●数値→文字列の変換
-数値を文字列に変換するには、数値型のToStringメソッドを使う。
+　　
 
-int i = 13;
-double d = 1.23;
-Console.WriteLine(i.ToString());
-結果:13(string型)
-Console.WriteLine(d.ToString());
-結果:1.23(string型)
-Console.WriteLine(Convert.ToString());
-結果:d(string型)
-ただし、数値のn進数文字列を収得したい場合は、Convert.ToStringメソッドを使う。
+　　　Console.WriteLine(Single.Parse("0.1413"));
+
+　　　→string型からfloat型へ変換
+
+　　　結果:0.1413(float型)
+
+　
+
+　　　Console.WriteLine(Int3.Parse("FF",System.Globalization.NumberStyles.HexNumber));
+
+　　　→string型から16進数ｄのint型へ変換
+
+　　　結果:255(int型)
+
+　　　16進数の変換では第2引数にSystem.Globalization.NumberStyles.HexNumberを明示的に指定しなければならない。
+
+　　　数字文字列は「0xFF」ではなく、単に「FF」としなければならない。
+
+　　
+
+　　　Console.WriteLine(Double.Parse("0.653e2"));
+
+　　　→string型から指数表現のdouble型へ変換
+
+　　　結果:65.3(int型)
+
+　
+
+　　　Console.WriteLine(Convert.ToInt32("1010",2));
+
+　　　→string型から2進数int型へ変換
+
+　　　結果:10(int型)
+
+　　　2進数の変換にはParseメソッドは使えないので、**Convert.ToInt32**メソッドを利用する。
+
+　　　ToInt32メソッドには「数値」「進数」を渡す。
+
+　　　変換先の型に応じてToInt32メソッドはToInt16(short型)、ToInt64(long型)などに置き換える。
+
+
+　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　
+
+　　●数値→文字列の変換
+
+　　　数値を文字列に変換するには、数値型の**ToStringメソッド**を使う。
+
+　　　int i = 13;
+
+　　　double d = 1.23;
+
+　　　Console.WriteLine(i.ToString());
+
+　　　結果:13(string型)
+
+　　　Console.WriteLine(d.ToString());
+
+　　　結果:1.23(string型)
+
+　　　Console.WriteLine(Convert.ToString());
+
+　　　結果:d(string型)
+
+　　　ただし、数値のn進数文字列を収得したい場合は、**Convert.ToString**メソッドを使う。
